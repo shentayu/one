@@ -1,0 +1,60 @@
+{
+  "name": "高炉铁水沟管理系统",
+  "version": "1.0.0",
+  "description": "冶金集团炼铁服务高炉铁水沟管理系统 - 封装版",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "pack": "electron-builder --dir",
+    "dist": "npm run build"
+  },
+  "keywords": [
+    "高炉",
+    "铁水沟",
+    "管理系统",
+    "冶金"
+  ],
+  "author": "冶金集团",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^22.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.6",
+    "crypto-js": "^4.1.1"
+  },
+  "build": {
+    "appId": "com.metallurgy.furnace-system",
+    "productName": "高炉铁水沟管理系统",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules",
+      "!dist",
+      "!build"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  }
+}

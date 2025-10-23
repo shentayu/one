@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高炉铁水沟管理系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>冶金集团炼铁服务高炉铁水沟管理系统</h1>
+        </header>
+
+        <main>
+            <div class="furnace-carousel" id="furnaceCarousel">
+                <!-- 高炉轮播将通过JavaScript动态生成 -->
+                <!-- 轮播控制面板 -->
+                <div class="carousel-controls" id="carouselControls">
+                    <div class="auto-scroll-toggle" id="autoScrollToggle">
+                        <span>自动轮播</span>
+                        <div class="toggle-switch" id="toggleSwitch"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 数据管理面板 -->
+        <div class="data-management-panel">
+            <h3>数据管理</h3>
+            <div class="data-controls">
+                <button id="exportData" class="btn">导出数据</button>
+                <label for="importFile" class="btn">导入数据</label>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+                <button id="saveCurrentData" class="btn btn-success">保存当前数据</button>
+                <button id="resetData" class="btn btn-danger">重置数据</button>
+            </div>
+            <div class="data-info">
+                <p id="dataStats">正在加载数据统计...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 高炉数据管理模态框 -->
+    <div id="furnaceDataModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close">&times;</span>
+            <div id="furnaceDataContent">
+                <h2 id="furnaceDataTitle">高炉数据管理</h2>
+                <div class="data-management-tools">
+                    <div class="tool-group">
+                        <label for="channelFilter">铁水沟筛选:</label>
+                        <select id="channelFilter">
+                            <option value="all">全部铁水沟</option>
+                            <option value="1">1号铁水沟</option>
+                            <option value="2">2号铁水沟</option>
+                            <option value="3">3号铁水沟</option>
+                            <option value="4">4号铁水沟</option>
+                        </select>
+                    </div>
+                    <div class="tool-group">
+                        <label for="statusFilter">状态筛选:</label>
+                        <select id="statusFilter">
+                            <option value="all">全部状态</option>
+                            <option value="online">上线</option>
+                            <option value="offline">下线</option>
+                        </select>
+                    </div>
+                    <button id="addDataRecord" class="btn">添加记录</button>
+                    <button id="saveData" class="btn btn-success">保存数据</button>
+                </div>
+                <div class="data-table-container">
+                        <table id="furnaceDataTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>铁水沟号</th>
+                                <th>上线时间</th>
+                                <th>通铁量</th>
+                                <th>下线时间</th>
+                                <th>状态</th>
+                                <th>事由</th>
+                                <th>铁线</th>
+                                <th>铁回</th>
+                                <th>渣线</th>
+                                <th>渣回</th>
+                                <th>渣沟</th>
+                                <th>捣打</th>
+                                <th>喷补</th>
+                                <th>铁钩</th>
+                                <th>大闸块</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="furnaceDataTableBody">
+                            <!-- 数据记录将通过JavaScript动态生成 -->
+                        </tbody>
+                    </table>
+                    <!-- 分页控件 -->
+                    <div id="paginationControls" class="pagination-controls" style="display: none;">
+                        <div class="pagination-info">
+                            <span id="paginationInfo">第 1 页，共 1 页</span>
+                        </div>
+                        <div class="pagination-buttons">
+                            <button id="firstPage" class="pagination-btn">首页</button>
+                            <button id="prevPage" class="pagination-btn">上一页</button>
+                            <div id="pageNumbers" class="page-numbers"></div>
+                            <button id="nextPage" class="pagination-btn">下一页</button>
+                            <button id="lastPage" class="pagination-btn">末页</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 数据记录编辑模态框 -->
+    <div id="dataRecordModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="dataRecordTitle">编辑数据记录</h3>
+            <form id="dataRecordForm">
+                <input type="hidden" id="dataRecordId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="onlineTime">上线日期:</label>
+                        <input type="date" id="onlineTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="ironThroughput">通铁量(万吨):</label>
+                        <input type="number" id="ironThroughput" step="0.1">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="offlineTime">下线日期:</label>
+                        <input type="date" id="offlineTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="reason">事由:</label>
+                        <input type="text" id="reason">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ironLine">铁线:</label>
+                        <input type="text" id="ironLine">
+                    </div>
+                    <div class="form-group">
+                        <label for="ironReturn">铁回:</label>
+                        <input type="text" id="ironReturn">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="slagLine">渣线:</label>
+                        <input type="text" id="slagLine">
+                    </div>
+                    <div class="form-group">
+                        <label for="slagReturn">渣回:</label>
+                        <input type="text" id="slagReturn">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="slagChannel">渣沟:</label>
+                        <input type="text" id="slagChannel">
+                    </div>
+                    <div class="form-group">
+                        <label for="ramming">捣打:</label>
+                        <input type="text" id="ramming">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="spraying">喷补:</label>
+                        <input type="text" id="spraying">
+                    </div>
+                    <div class="form-group">
+                        <label for="ironHook">铁钩:</label>
+                        <input type="text" id="ironHook">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bigGateBlock">大闸块:</label>
+                        <input type="text" id="bigGateBlock">
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn">保存</button>
+                    <button type="button" id="deleteDataRecord" class="btn btn-danger">删除</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 编辑铁水沟模态框 -->
+    <div id="editChannelModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>编辑铁水沟信息</h3>
+            <form id="editChannelForm">
+                <input type="hidden" id="editChannelId">
+                <div class="form-group">
+                    <label for="editChannelNumber">铁水沟号码:</label>
+                    <input type="text" id="editChannelNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="editIronOutput">出铁量(吨):</label>
+                    <input type="number" id="editIronOutput" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBuildDate">砌筑日期:</label>
+                    <input type="date" id="editBuildDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="editMaintenanceDate">维修日期:</label>
+                    <input type="date" id="editMaintenanceDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStatus">状态:</label>
+                    <select id="editStatus" required>
+                        <option value="online">在线</option>
+                        <option value="offline">离线</option>
+                    </select>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn">保存</button>
+                    <button type="button" id="deleteChannel" class="btn btn-danger">删除</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="data-storage.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

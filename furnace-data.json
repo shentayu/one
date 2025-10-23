@@ -1,0 +1,38 @@
+{
+  "furnaces": [
+    {
+      "id": 1,
+      "name": "1号高炉",
+      "channels": {}
+    },
+    {
+      "id": 2,
+      "name": "2号高炉",
+      "channels": {}
+    },
+    {
+      "id": 3,
+      "name": "3号高炉",
+      "channels": {}
+    },
+    {
+      "id": 4,
+      "name": "4号高炉",
+      "channels": {}
+    },
+    {
+      "id": 5,
+      "name": "5号高炉",
+      "channels": {}
+    },
+    {
+      "id": 6,
+      "name": "11号高炉",
+      "channels": {}
+    }
+  ],
+  "nextFurnaceId": 7,
+  "nextChannelId": 1,
+  "furnaceDataRecords": {},
+  "nextDataRecordId": 1
+}
